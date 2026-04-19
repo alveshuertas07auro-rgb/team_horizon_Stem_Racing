@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Team Horizon | Complete Site</title>
+  <style>
+    /* ---------- FUENTES GLOBALES ---------- */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&family=Poppins:wght@600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #000000;
+      font-family: 'Artegra Sans Extended', 'Segoe UI', 'Inter', system-ui, sans-serif;
+      scroll-behavior: smooth;
+      padding: 20px;
+    }
+
+    /* ---------- CONTENEDOR PRINCIPAL ---------- */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ---------- BARRA SUPERIOR ---------- */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 30px 0;
+      padding: 0 10px;
+      flex-wrap: wrap;
+    }
+    .team-name {
+      font-family: 'HK Modular', 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #FF6B00, #9b4dff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+    }
+    .logo-placeholder-top {
+      background: none;
+      border: none;
+      padding: 0;
+      width: auto;
+      height: 70px;
+      display: flex;
+      align-items: center;
+    }
+    .logo-placeholder-top img {
+      height: 100%;
+      width: auto;
+      border-radius: 0;
+    }
+
+    /* ---------- CARRUSELES (hero y nuevo) ---------- */
+    .hero-wrapper {
+      width: 100%;
+      margin: 20px auto 50px auto;
+      max-width: 1000px;
+    }
+    .hero-card {
+      background-color: #010201;
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid rgba(155, 77, 255, 0.3);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .carousel-slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .carousel-slide img {
+      max-width: 80%;
+      max-height: 250px;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      border: 1px solid #000000;
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      background-color: #555;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .dot.active {
+      background-color: #FF6B00;
+      box-shadow: 0 0 8px #FF6B00;
+    }
+
+    /* ---------- SECCIONES GENERALES ---------- */
+    .section {
+      margin-bottom: 60px;
+    }
+    .section-header {
+      text-align: center;
+      margin: 20px 0 24px 0;
+    }
+    .section-header h3 {
+      font-family: 'HK Modular', 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #FF6B00, #9b4dff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .section-header p {
+      color: #ccc;
+      font-size: 0.85rem;
+    }
+
+    /* Grid responsivo: por defecto 4 columnas, en móvil 2 columnas, luego 1 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    /* Tarjetas conceptuales y de contacto */
+    .card-concept, .contact-card {
+      width: 100%;
+      min-height: 320px;
+      padding: 14px 12px;
+      color: white;
+      background: linear-gradient(#000000, #000000) padding-box,
+                  linear-gradient(145deg, transparent 35%, #9b4dff, #FF6B00) border-box;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+      box-shadow: 0 15px 25px -10px rgba(0,0,0,0.5);
+    }
+    .card-concept:hover, .contact-card:hover {
+      rotate: 5deg;
+      transform: scale(1.02);
+      box-shadow: 0 25px 30px -12px rgba(155, 77, 255, 0.35);
+    }
+    .card-concept .header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      margin-bottom: 6px;
+    }
+    .card-concept .header span:first-child { font-weight: 600; color: #b0b0b0; }
+    .card-concept .header span:last-child { font-size: 0.6rem; background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 20px; color: #ccc; }
+    .card-concept .heading {
+      font-family: 'HK Modular', 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #e0e0e0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin: 8px 0 4px;
+    }
+    .card-concept .description-text {
+      font-size: 0.7rem;
+      line-height: 1.35;
+      color: #e5e5e5;
+      margin: 4px 0 10px;
+    }
+    .card-concept .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+    }
+    .card-concept .categories span {
+      background: linear-gradient(120deg, #9b4dff, #7c3aed);
+      padding: 2px 6px;
+      font-size: 7px;
+      border-radius: 30px;
+      color: white;
+    }
+    .card-concept .footer {
+      font-size: 0.6rem;
+      color: #9b9b9b;
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Contact cards */
+    .contact-card {
+      min-height: auto;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+    .contact-card .contact-value {
+      font-size: 1rem;
+      font-weight: 500;
+      color: white;
+      background: rgba(0,0,0,0.5);
+      padding: 8px 12px;
+      border-radius: 8px;
+      width: 100%;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    /* Tarjetas de miembros */
+    .member-card {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      background-color: #000;
+      padding: 14px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+    }
+    .member-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      left: -2px;
+      margin: auto;
+      width: calc(100% + 4px);
+      height: calc(100% + 4px);
+      border-radius: 12px;
+      background: linear-gradient(-45deg, #9b4dff 0%, #FF6B00 100%);
+      z-index: -10;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .member-card::after {
+      content: "";
+      z-index: -1;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(-45deg, #9b4dff 0%, #FF6B00 100%);
+      transform: scale(0.95);
+      filter: blur(12px);
+      opacity: 0.6;
+    }
+    .member-card:hover::after { filter: blur(18px); }
+    .member-card:hover::before { transform: rotate(-90deg) scaleX(1.34) scaleY(0.77); }
+    .member-photo {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.4s;
+      min-height: 90px;
+    }
+    .member-card:hover .member-photo {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .placeholder-img {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(145deg, #2a2a2a, #111);
+      border-radius: 50%;
+      border: 1px solid #9b4dff;
+    }
+    .member-name {
+      font-family: 'HK Modular', 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #e0e0e0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .member-role {
+      font-size: 11px;
+      font-weight: 600;
+      color: #FF6B00;
+      margin: 4px 0;
+    }
+    .member-desc {
+      font-size: 10px;
+      line-height: 1.35;
+      color: #ddd;
+    }
+
+    /* Sponsors (flip cards) */
+    .sponsors-section {
+      max-width: 100%;
+      margin: 0 auto 5cm auto;
+    }
+    .sponsor-card {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      perspective: 1000px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .sponsor-card:hover { transform: scale(1.02); }
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+    }
+    .sponsor-card:hover .card-inner { transform: rotateY(180deg); }
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(#000000, #000000) padding-box,
+                  linear-gradient(145deg, transparent 35%, #9b4dff, #FF6B00) border-box;
+      border: 2px solid transparent;
+    }
+    .card-front { transform: rotateY(0deg); gap: 10px; }
+    .card-back { transform: rotateY(180deg); font-size: 0.75rem; color: #e5e5e5; }
+    .sponsor-name {
+      font-family: 'HK Modular', 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #e0e0e0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    /* Widget de Instagram (Fouita) - arreglado para móvil */
+    .instagram-carousel-section {
+      max-width: 1000px;
+      margin: 0 auto 60px auto;
+      width: 100%;
+    }
+    .ft {
+      background-color: #000000 !important;
+      border-radius: 16px;
+      padding: 10px;
+      width: 100% !important;
+      overflow-x: auto !important;
+    }
+    .ft-card {
+      background: linear-gradient(#000000, #000000) padding-box,
+                  linear-gradient(145deg, transparent 35%, #9b4dff, #FF6B00) border-box !important;
+      border: 2px solid transparent !important;
+      border-radius: 12px !important;
+      transition: all 0.3s ease !important;
+      margin: 8px !important;
+      overflow: hidden;
+    }
+    .ft-card:hover {
+      transform: scale(1.02) !important;
+      box-shadow: 0 10px 20px rgba(155, 77, 255, 0.3) !important;
+    }
+    .ft-username {
+      font-family: 'HK Modular', 'Poppins', sans-serif !important;
+      color: #FF6B00 !important;
+      font-weight: 600 !important;
+    }
+    .ft-card-description {
+      color: #e5e5e5 !important;
+      font-size: 0.75rem !important;
+      font-family: 'Artegra Sans Extended', 'Segoe UI', sans-serif !important;
+    }
+    .ft-date {
+      color: #9b9b9b !important;
+      font-size: 0.65rem !important;
+    }
+    .ft-likes-count, .ft-comments-count {
+      color: #9b4dff !important;
+      font-weight: bold;
+    }
+    .ft-follow-button, .ft-header-button {
+      background: linear-gradient(120deg, #9b4dff, #7c3aed) !important;
+      border: none !important;
+      color: white !important;
+      border-radius: 30px !important;
+      padding: 4px 12px !important;
+      font-size: 0.7rem !important;
+    }
+    .ft-popup {
+      background-color: #000000dd !important;
+      backdrop-filter: blur(5px);
+    }
+    .ft-popup-media {
+      border-radius: 12px;
+      border: 1px solid #FF6B00;
+    }
+
+    /* Contact row */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      max-width: 800px;
+      margin: 0 auto 60px auto;
+    }
+    .contact-card {
+      width: 280px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .contact-card svg {
+      display: block;
+      margin: 0 auto 16px auto;
+    }
+    .contact-card .contact-value {
+      font-family: 'HK Modular', 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      background: rgba(0,0,0,0.6);
+      padding: 10px;
+      border-radius: 8px;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    .footer-bottom {
+      text-align: center;
+      margin: 40px 0 20px;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255,107,0,0.3);
+      font-size: 0.75rem;
+      color: #888;
+      font-family: 'Artegra Sans Extended', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* ---------- RESPONSIVE: mantiene la estructura en móvil ---------- */
+    @media (max-width: 1100px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 550px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .hero-card {
+        padding: 16px;
+      }
+      .carousel-slide {
+        padding: 10px;
+      }
+      .carousel-slide img {
+        max-width: 95%;
+        max-height: 200px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+      }
+      .section-header h3 {
+        font-size: 1.5rem;
+      }
+      .card-concept, .member-card {
+        min-height: 280px;
+        padding: 12px 10px;
+      }
+      .card-concept .heading {
+        font-size: 16px;
+      }
+      .card-concept .description-text {
+        font-size: 0.65rem;
+      }
+      .member-name {
+        font-size: 16px;
+      }
+      .member-role {
+        font-size: 10px;
+      }
+      .member-desc {
+        font-size: 9px;
+      }
+      .sponsor-name {
+        font-size: 0.8rem;
+      }
+      .card-back {
+        font-size: 0.65rem;
+      }
+      .contact-card {
+        width: 260px;
+        padding: 20px 12px;
+      }
+      .contact-card .contact-value {
+        font-size: 0.85rem;
+      }
+      /* Ajuste de la barra superior en móvil: mantener en fila si es posible */
+      .top-bar {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .team-name {
+        font-size: 18px;
+      }
+      .logo-placeholder-top {
+        height: 50px;
+      }
+    }
+    @media (max-width: 480px) {
+      .top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+      .team-name {
+        font-size: 20px;
+      }
+      .logo-placeholder-top {
+        height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- BARRA SUPERIOR -->
+  <div class="top-bar">
+    <div class="team-name">Team Horizon</div>
+    <div class="logo-placeholder-top">
+      <img src="https://i.imgur.com/BD2cuTI.jpg" alt="Team Horizon Logo">
+    </div>
+  </div>
+
+  <!-- HERO CARRUSEL -->
+  <div class="hero-wrapper">
+    <div class="hero-card">
+      <div class="carousel-container">
+        <div class="carousel-slides" id="carouselSlides">
+          <div class="carousel-slide"><img src="https://i.imgur.com/KaQigej.jpg" alt="Imagen del coche 1"></div>
+          <div class="carousel-slide"><img src="https://i.imgur.com/p4zqR5q.jpg" alt="Imagen del coche 2"></div>
+          <div class="carousel-slide"><img src="https://i.imgur.com/bXj1XMo.jpg" alt="Imagen del coche 3"></div>
+          <div class="carousel-slide"><img src="https://i.imgur.com/qnU9vbA.jpg" alt="Imagen del coche 4"></div>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE CONCEPTS -->
+  <div class="section">
+    <div class="section-header">
+      <h3>Core Concepts</h3>
+      <p>Horizon's philosophy and methodology</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card-concept"><div class="header"><span>Team Horizon</span><span>active team 2025/2026</span></div><div class="heading">Horizon Engineering</div><div class="description-text">Horizon is a STEM Racing team operating under a defined structure where each area—engineering, design, fabrication, and management—fulfils a specific function within the same system. The modular car development is not an isolated task but the result of a controlled process integrating analysis, decision-making, and technical execution.</div><div class="categories"><span>Engineering</span><span>Design</span><span>Fabrication</span><span>Management</span></div><div class="footer">Horizon Racing — modular & controlled process</div></div>
+      <div class="card-concept"><div class="header"><span>Team Horizon</span><span></span></div><div class="heading">Our Approach</div><div class="description-text">The team focuses on designing and fabricating its own modular car through structured methodologies, utilising modelling, simulation, and validation tools to optimise performance. Each vehicle iteration responds to data obtained from tests and evaluations, enabling progressive and measurable improvement.</div><div class="categories"><span>Modelling</span><span>Simulation</span><span>Validation</span><span>Data-Driven</span></div><div class="footer">Iterative improvement · measurable results</div></div>
+      <div class="card-concept"><div class="header"><span>Team Horizon</span><span></span></div><div class="heading">Continuous Evolution</div><div class="description-text">Horizon does not base its operation on isolated results but on process consistency. Discipline in time management, precision in decision-making, and coherence in execution reduce errors and increase team efficiency at each development phase.</div><div class="categories"><span>Discipline</span><span>Precision</span><span>Coherence</span><span>Efficiency</span></div><div class="footer">Consistency over isolated results</div></div>
+      <div class="card-concept"><div class="header"><span>Team Horizon</span><span></span></div><div class="heading">The Horizon Concept</div><div class="description-text">The concept of "horizon" defines the team's direction: an objective in constant displacement requiring continuous evolution. Under this approach, performance is understood not as a final point but as a constant optimisation process where each advance establishes a new reference.</div><div class="categories"><span>Optimisation</span><span>Evolution</span><span>Reference</span><span>Process</span></div><div class="footer">Constant displacement · continuous evolution</div></div>
+    </div>
+  </div>
+
+  <!-- MEET OUR TEAM -->
+  <div class="section">
+    <div class="section-header">
+      <h3>Meet Our Team</h3>
+      <p>Four dedicated professionals driving innovation and excellence in Horizon Team</p>
+    </div>
+    <div class="cards-grid">
+      <div class="member-card"><div class="member-photo"><div class="placeholder-img"></div></div><div class="member-name">Pedro</div><div class="member-role">Design & Simulation Engineer</div><div class="member-desc">Pedro designs the car in CAD, performs aerodynamic simulations, and ensures the model complies with regulations. His work defines the vehicle's technical performance.</div></div>
+      <div class="member-card"><div class="member-photo"><div class="placeholder-img"></div></div><div class="member-name">David</div><div class="member-role">Team Leader & Fabrication Manager</div><div class="member-desc">David coordinates the project and oversees car manufacturing. He organizes the team, controls timelines, and ensures track testing is carried out correctly.</div></div>
+      <div class="member-card"><div class="member-photo"><div class="placeholder-img"></div></div><div class="member-name">Aurora</div><div class="member-role">Encargada de Marketing, Branding y Patrocinios</div><div class="member-desc">Aurora manages the team's image, social media, graphic materials and website development. She also leads sponsor acquisition and ensures a clear return on investment.</div></div>
+      <div class="member-card"><div class="member-photo"><div class="placeholder-img"></div></div><div class="member-name">Lucas</div><div class="member-role">Documentation & Sustainability Officer</div><div class="member-desc">Lucas prepares the portfolio, presentation, and pit display content. He also leads the team's sustainability initiatives and ensures responsible practices.</div></div>
+    </div>
+  </div>
+
+  <!-- NUEVO CARRUSEL: 4th Place Regional Santa Maria da Feira -->
+  <div class="section">
+    <div class="section-header">
+      <h3>4th Place Regional Santa Maria da Feira</h3>
+      <p>Our journey and achievements at the regional competition</p>
+    </div>
+    <div class="hero-wrapper" style="margin-top: 0;">
+      <div class="hero-card">
+        <div class="carousel-container">
+          <div class="carousel-slides" id="newCarouselSlides">
+            <div class="carousel-slide"><img src="https://i.imgur.com/OlswlY2.jpg" alt="Evento 1"></div>
+            <div class="carousel-slide"><img src="https://i.imgur.com/EZiXYGd.jpg" alt="Evento 2"></div>
+            <div class="carousel-slide"><img src="https://i.imgur.com/eJVbVOv.jpg" alt="Evento 3"></div>
+            <div class="carousel-slide"><img src="https://i.imgur.com/vGcuUtE.jpg" alt="Evento 4"></div>
+            <div class="carousel-slide"><img src="https://i.imgur.com/mAsxRPy.jpg" alt="Evento 5"></div>
+            <div class="carousel-slide"><img src="https://i.imgur.com/W8DEqSB.jpg" alt="Evento 6"></div>
+          </div>
+          <div class="carousel-dots" id="newCarouselDots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPONSORS -->
+  <div class="sponsors-section">
+    <div class="section-header">
+      <h3>Our Sponsors</h3>
+      <p>Partners who drive our innovation</p>
+    </div>
+    <div class="cards-grid">
+      <div class="sponsor-card"><div class="card-inner"><div class="card-front"><img src="https://i.imgur.com/7UYHAyt.jpg" alt="Parâmetro Simplificado" style="max-width: 70px; border-radius: 12px;"><div class="sponsor-name">Parâmetro Simplificado</div></div><div class="card-back"><p>Company dedicated to technical consulting and engineering, offering optimized solutions for project management, development and execution, with a focus on efficiency and precision.</p></div></div></div>
+      <div class="sponsor-card"><div class="card-inner"><div class="card-front"><img src="https://i.imgur.com/R1w7pFT.jpg" alt="Luis Silva e Sónia Costa" style="max-width: 70px; border-radius: 12px;"><div class="sponsor-name">Luis Silva e Sónia Costa</div></div><div class="card-back"><p>Real estate agency specialized in property buying, selling and management, offering personalized service focused on finding the right solutions for each client.</p></div></div></div>
+      <div class="sponsor-card"><div class="card-inner"><div class="card-front"><img src="https://i.imgur.com/zCS1Doh.jpg" alt="EPPB" style="max-width: 70px; border-radius: 12px;"><div class="sponsor-name">EPPB</div></div><div class="card-back"><p>Professional teaching institution focused on technical and practical training, preparing qualified professionals in various areas through an innovative and applied approach.</p></div></div></div>
+      <div class="sponsor-card"><div class="card-inner"><div class="card-front"><img src="https://i.imgur.com/26hbDW0.jpg" alt="C T COR" style="max-width: 70px; border-radius: 12px;"><div class="sponsor-name">C T COR</div></div><div class="card-back"><p>Technology centre specialised in research, development and innovation in the cork industry. Its work focuses on improving processes, materials and applications, promoting sustainable and technologically advanced solutions.</p></div></div></div>
+    </div>
+  </div>
+
+  <!-- CARRUSEL REAL DE INSTAGRAM (widget Fouita) - arreglado para móvil -->
+  <div class="instagram-carousel-section">
+    <div class="section-header">
+      <h3>Últimas Publicaciones</h3>
+      <p>Síguenos en <a href="https://instagram.com/teamhorizonn" target="_blank" style="color:#FF6B00;">@teamhorizonn</a></p>
+    </div>
+    <div data-key="Instagram Hashtag Carousel" class="ft" id="ftmk98t91"></div>
+    <script src="https://wdg.fouita.com/widgets/0x42da90.js"></script>
+  </div>
+
+  <!-- CONTACTOS -->
+  <div class="contact-row">
+    <div class="contact-card" onclick="window.open('https://instagram.com/teamhorizonn', '_blank')">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="1.5">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+      <div class="contact-value">@teamhorizonn</div>
+    </div>
+    <div class="contact-card" onclick="window.location.href='mailto:Teamhorizon.steamracing@gmail.com'">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="1.5">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+      <div class="contact-value">Teamhorizon.steamracing@gmail.com</div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <div class="footer-bottom">
+    OFFICIAL PAGE OF TEAM HORIZON | STEM RACING 2025/2026
+  </div>
+</div>
+
+<script>
+  // Carrusel principal
+  const slides = document.querySelectorAll('#carouselSlides .carousel-slide');
+  const slidesContainer = document.getElementById('carouselSlides');
+  const dotsContainer = document.getElementById('carouselDots');
+  let currentIndex = 0;
+  let interval;
+
+  function updateCarousel() {
+    slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+    document.querySelectorAll('#carouselDots .dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateCarousel();
+  }
+  if (slides.length > 0) {
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        clearInterval(interval);
+        currentIndex = i;
+        updateCarousel();
+        interval = setInterval(nextSlide, 4000);
+      });
+      dotsContainer.appendChild(dot);
+    });
+    interval = setInterval(nextSlide, 4000);
+    updateCarousel();
+  }
+
+  // Nuevo carrusel
+  const newSlides = document.querySelectorAll('#newCarouselSlides .carousel-slide');
+  const newSlidesContainer = document.getElementById('newCarouselSlides');
+  const newDotsContainer = document.getElementById('newCarouselDots');
+  let newCurrentIndex = 0;
+  let newInterval;
+
+  function updateNewCarousel() {
+    newSlidesContainer.style.transform = `translateX(-${newCurrentIndex * 100}%)`;
+    document.querySelectorAll('#newCarouselDots .dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === newCurrentIndex);
+    });
+  }
+  function nextNewSlide() {
+    newCurrentIndex = (newCurrentIndex + 1) % newSlides.length;
+    updateNewCarousel();
+  }
+  if (newSlides.length > 0) {
+    newSlides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        clearInterval(newInterval);
+        newCurrentIndex = i;
+        updateNewCarousel();
+        newInterval = setInterval(nextNewSlide, 4000);
+      });
+      newDotsContainer.appendChild(dot);
+    });
+    newInterval = setInterval(nextNewSlide, 4000);
+    updateNewCarousel();
+  }
+</script>
+</body>
+</html>
